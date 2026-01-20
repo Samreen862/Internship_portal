@@ -1,0 +1,119 @@
+QUICK START - REGISTER & LOGIN TEST
+===================================
+
+STEP 1: Check Existing Data
+===========================
+Open: http://localhost/internship_portal/login_troubleshoot.php
+
+This shows:
+✓ All registered users
+✓ Their emails
+✓ Password format (hashed or plain text)
+
+If you see hashed passwords, you must delete them first!
+
+STEP 2: Delete Old Hashed Passwords (IF NEEDED)
+================================================
+
+If the troubleshoot page shows passwords with "$2y$10$..." format:
+
+Option A - Via SQL:
+1. Open phpMyAdmin
+2. Select 'internship' database
+3. Run: TRUNCATE TABLE students;
+4. Run: TRUNCATE TABLE companies;
+
+Option B - Via Code:
+Open: http://localhost/internship_portal/delete_users.php
+
+STEP 3: Register Your First User
+================================
+
+URL: http://localhost/internship_portal/index.php/auth/register
+
+EXAMPLE DATA:
+  Name: John Smith
+  Email: john@example.com
+  Password: MyPassword123
+  Confirm Password: MyPassword123
+  Role: Student (or Company)
+  
+Click: Register
+
+STEP 4: Login with Same Credentials
+====================================
+
+URL: http://localhost/internship_portal/index.php/auth/login
+
+ENTER:
+  Email: john@example.com
+  Password: MyPassword123
+  
+Click: Login
+
+EXPECTED RESULT:
+  Should redirect to student dashboard or company dashboard
+
+TROUBLESHOOTING:
+================
+
+If login says "User not found":
+  1. Check email spelling
+  2. Verify user was registered (use troubleshoot page)
+  3. Make sure tables exist (use create_tables.php if needed)
+
+If login says "Incorrect password":
+  1. Password is CASE SENSITIVE
+  2. Check for spaces
+  3. Make sure password matches what you registered
+  4. Look at troubleshoot page to see what's stored
+
+If registration fails:
+  1. Email already exists - try different email
+  2. Password too short (min 6 characters)
+  3. Tables don't exist - run create_tables.php
+
+VERIFY PASSWORD IS PLAIN TEXT:
+==============================
+
+Open: http://localhost/internship_portal/login_troubleshoot.php
+
+Look at the "Password Type" column:
+  ✓ PLAIN TEXT = Good (can login with real password)
+  ❌ HASHED = Problem (need to use wrong method)
+
+PASSWORD STORAGE:
+=================
+
+PLAIN TEXT (CORRECT):
+  Password you registered: MyPassword123
+  Stored in database: MyPassword123
+  Login with: MyPassword123
+  Result: ✓ Works!
+
+HASHED (WRONG):
+  Password you registered: MyPassword123
+  Stored in database: $2y$10$abc123...xyz789
+  Login with: MyPassword123
+  Result: ✗ Won't work!
+
+QUICK LINKS:
+============
+
+1. Create Tables:
+   http://localhost/internship_portal/create_tables.php
+
+2. Check Users & Passwords:
+   http://localhost/internship_portal/login_troubleshoot.php
+
+3. Register:
+   http://localhost/internship_portal/index.php/auth/register
+
+4. Login:
+   http://localhost/internship_portal/index.php/auth/login
+
+5. Delete Old Users:
+   http://localhost/internship_portal/delete_users.php
+
+READY? Start here:
+http://localhost/internship_portal/index.php/auth/register

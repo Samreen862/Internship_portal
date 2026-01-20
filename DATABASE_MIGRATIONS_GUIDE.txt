@@ -1,0 +1,176 @@
+DATABASE MIGRATIONS SETUP - COMPLETE
+====================================
+
+MIGRATIONS CREATED:
+===================
+7 migration files have been created in: app/Database/Migrations/
+
+1. 2026-01-20-000001_CreateAdminTable.php
+2. 2026-01-20-000002_CreateStudentsTable.php
+3. 2026-01-20-000003_CreateCompaniesTable.php
+4. 2026-01-20-000004_CreateInternshipsTable.php
+5. 2026-01-20-000005_CreateJobsTable.php
+6. 2026-01-20-000006_CreateApplicationsTable.php
+7. 2026-01-20-000007_CreateStudentProfilesTable.php
+
+HOW TO CREATE TABLES:
+====================
+
+OPTION 1: Using Web Browser (EASIEST)
+--------------------------------------
+Open in browser:
+  http://localhost/internship_portal/create_tables.php
+
+This will create all tables immediately. You'll see:
+  ✓ admin
+  ✓ students
+  ✓ companies
+  ✓ internships
+  ✓ jobs
+  ✓ applications
+  ✓ student_profiles
+
+OPTION 2: Using CodeIgniter CLI
+--------------------------------
+Open terminal in project root and run:
+  php spark migrate
+
+This runs all migration files in order.
+
+OPTION 3: Using phpMyAdmin
+---------------------------
+1. Open phpMyAdmin
+2. Select 'internship' database
+3. Copy and paste SQL from migration files
+4. Execute one by one
+
+DATABASE SCHEMA:
+================
+
+admin
+├── id (INT, AUTO_INCREMENT, PRIMARY KEY)
+├── name (VARCHAR 255)
+├── email (VARCHAR 255, UNIQUE)
+└── password (VARCHAR 255)
+
+students
+├── id (INT, AUTO_INCREMENT, PRIMARY KEY)
+├── name (VARCHAR 255)
+├── email (VARCHAR 255, UNIQUE)
+├── password (TEXT)
+└── status (VARCHAR 50, DEFAULT: 'active')
+
+companies
+├── id (INT, AUTO_INCREMENT, PRIMARY KEY)
+├── name (VARCHAR 255)
+├── email (VARCHAR 255, UNIQUE)
+├── password (TEXT)
+├── description (TEXT)
+└── status (VARCHAR 50, DEFAULT: 'active')
+
+internships
+├── id (INT, AUTO_INCREMENT, PRIMARY KEY)
+├── company_id (INT, FOREIGN KEY)
+├── title (VARCHAR 255)
+├── description (TEXT)
+├── requirements (TEXT)
+├── location (VARCHAR 255)
+├── duration (VARCHAR 100)
+├── stipend (VARCHAR 100)
+├── deadline (DATE)
+└── status (VARCHAR 50, DEFAULT: 'active')
+
+jobs
+├── id (INT, AUTO_INCREMENT, PRIMARY KEY)
+├── company_id (INT, FOREIGN KEY)
+├── title (VARCHAR 255)
+├── description (TEXT)
+├── requirements (TEXT)
+├── location (VARCHAR 255)
+├── salary (VARCHAR 100)
+├── deadline (DATE)
+├── employment_type (VARCHAR 100)
+└── status (VARCHAR 50, DEFAULT: 'active')
+
+applications
+├── id (INT, AUTO_INCREMENT, PRIMARY KEY)
+├── student_id (INT, FOREIGN KEY)
+├── internship_id (INT, FOREIGN KEY, NULL)
+├── job_id (INT, FOREIGN KEY, NULL)
+└── status (VARCHAR 50, DEFAULT: 'pending')
+
+student_profiles
+├── id (INT, AUTO_INCREMENT, PRIMARY KEY)
+├── student_id (INT, FOREIGN KEY, UNIQUE)
+├── about (TEXT)
+├── education_institution (VARCHAR 255)
+├── education_degree (VARCHAR 100)
+├── education_field (VARCHAR 100)
+├── education_start_year (INT)
+├── education_end_year (INT)
+├── experience_position (VARCHAR 255)
+├── experience_company (VARCHAR 255)
+├── experience_description (TEXT)
+├── experience_start_year (INT)
+├── experience_end_year (INT)
+├── skills (TEXT)
+├── address (VARCHAR 255)
+├── phone (VARCHAR 20)
+└── profile_picture (VARCHAR 255)
+
+FEATURES:
+=========
+✓ All tables use utf8mb4 collation (supports emojis)
+✓ InnoDB engine (supports foreign keys and transactions)
+✓ Foreign key constraints for referential integrity
+✓ Indexes on frequently queried columns (email, company_id, etc.)
+✓ Default values where appropriate (status, password_hash algorithms)
+✓ ON DELETE CASCADE ensures data consistency
+
+NEXT STEPS:
+===========
+1. Create all tables:
+   → http://localhost/internship_portal/create_tables.php
+
+2. Register a new user:
+   → http://localhost/internship_portal/index.php/auth/register
+
+3. Login with credentials:
+   → http://localhost/internship_portal/index.php/auth/login
+
+4. Application ready to use!
+
+MIGRATION COMMANDS:
+===================
+
+Run all pending migrations:
+  php spark migrate
+
+Rollback latest batch:
+  php spark migrate:rollback
+
+Rollback all migrations:
+  php spark migrate:rollback --all
+
+See migration status:
+  php spark migrate:status
+
+TROUBLESHOOTING:
+================
+
+If create_tables.php shows errors:
+1. Make sure database 'internship' exists
+2. Check database credentials in db.php
+3. Ensure MySQL/MariaDB is running
+4. Try creating tables via phpMyAdmin instead
+
+If migrations fail via CLI:
+1. Check Config/Database.php has correct credentials
+2. Run: php spark db:create
+3. Then run: php spark migrate
+
+Questions?
+==========
+All migration files are in: app/Database/Migrations/
+Models are in: app/Models/
+Database config: app/Config/Database.php
